@@ -1,12 +1,20 @@
+// AGP compiles Kotlin itself; this sets the Kotlin version it uses.
+buildscript {
+  dependencies {
+    classpath(libs.kotlin.gradle.plugin)
+  }
+}
+
 plugins {
   alias(libs.plugins.android.library)
-  alias(libs.plugins.jetbrains.kotlin.android)
   `maven-publish`
 }
 
 android {
   namespace = "dev.mango.labs.auth.biometric"
-  compileSdk = 36
+  compileSdk {
+    version = release(37) { minorApiLevel = 2 }
+  }
 
   defaultConfig {
     minSdk = 23
