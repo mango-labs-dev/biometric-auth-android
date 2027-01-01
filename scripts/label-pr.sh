@@ -19,4 +19,6 @@ echo "Determined label: $label"
 for other in major minor patch; do
   gh pr edit "$PR_NUMBER" --remove-label "$other" 2> /dev/null || true
 done
+# The label may not exist yet in this repo.
+gh label create "$label" --description "Release type: $label" --force
 gh pr edit "$PR_NUMBER" --add-label "$label"
